@@ -96,6 +96,14 @@ a {
     align-items: center;
 }
 
+.hero-content.text-only {
+    grid-template-columns: 1fr;
+}
+
+.hero-content.text-only .hero-text {
+    max-width: 62ch;
+}
+
 .eyebrow,
 .section-label,
 .project-type {
@@ -217,11 +225,21 @@ h4 {
     margin-bottom: 0;
 }
 
+.info-card ul {
+    margin: 0;
+    padding-left: 1.1rem;
+    color: var(--muted);
+}
+
 .project-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 1.5rem;
     margin-top: 2rem;
+}
+
+.project-grid.single {
+    grid-template-columns: 1fr;
 }
 
 .project-card {
@@ -232,7 +250,39 @@ h4 {
     width: 100%;
     aspect-ratio: 16 / 9;
     object-fit: cover;
+    object-position: top;
     background: #0c0b10;
+}
+
+/* The featured project shows its whole console screenshot at full size
+   on the console's own background colour, instead of a cropped preview. */
+.project-card.featured > img {
+    aspect-ratio: 848 / 444;
+    object-fit: contain;
+    background: #0c0c0c;
+    border-bottom: 1px solid var(--border);
+}
+
+.project-screenshots {
+    display: grid;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.project-screenshots figure {
+    margin: 0;
+}
+
+.project-screenshots img {
+    width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 0 0 1px var(--border);
+}
+
+.project-screenshots figcaption {
+    margin-top: 0.5rem;
+    color: var(--muted);
+    font-size: 0.92rem;
 }
 
 .project-content {
